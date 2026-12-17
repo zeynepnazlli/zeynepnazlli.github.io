@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeynep Tuğçe Kurt</title>
+<meta name="description" content="Project Manager with a technical background, in Ankara. 25+ software projects coordinated, plus apps and a game of my own.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#D01F37;--deep:#A3132A;--ink:#17203A;--sun:#FFCB2E;--sky:#BFE3FF;--pink:#FFD5DC;--line:#C3C8D4;--soft:#4D566E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,.big{font-family:Unbounded,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,42px)}
+h3{font-size:21px;line-height:1.25}
+a{color:inherit;text-underline-offset:4px}
+svg{display:block}
+:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--ink);border-radius:6px}
+.band{padding:clamp(48px,5.5vw,76px) max(5vw,16px)}
+.in{max-width:1400px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;background:#fff;color:var(--ink)}
+.btn.o{background:none;color:#fff;border:2px solid #fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+nav{position:sticky;top:0;z-index:9;background:var(--red);color:#fff;padding:0 max(5vw,16px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:24px}
+nav b{font:700 16px Unbounded,sans-serif;white-space:nowrap}
+nav ul{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav li{flex:none}
+nav li a{display:flex;align-items:center;min-height:60px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+nav li a:hover{text-decoration:underline}
+
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+h1{font-size:clamp(36px,5.6vw,76px);line-height:1.04}
+.hero .role{font-size:clamp(19px,2vw,25px);font-weight:600;margin-top:18px}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:380px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:end;position:relative}
+.hero{display:grid;min-height:calc(100svh - 60px)}
+.hero .in{width:100%}
+.hero .txt{align-self:center;padding-bottom:clamp(28px,5vw,64px)}
+.hero .sum{font-size:18px;margin:20px 0 24px;max-width:56ch}
+.slot{position:relative;aspect-ratio:340/350;width:100%;max-width:540px;justify-self:center;align-self:end}
+main .in{position:relative}
+.pal{position:fixed;left:0;bottom:0;z-index:8;pointer-events:none;overflow:visible;transform-origin:0 100%;visibility:hidden;--aL:8deg;--fL:-8deg;--aR:-8deg;--fR:8deg;--y:0px;--h:0deg;--c:#FFD5DC}
+.pal.still{position:absolute;bottom:auto;visibility:visible}
+.pal[data-scene=hero]{--aL:14deg;--fL:-20deg;--aR:-128deg;--fR:-38deg;--h:3deg}
+.pal[data-scene=game]{--aL:38deg;--fL:-108deg;--aR:-38deg;--fR:108deg;--c:#D8D0F0}
+.pal[data-scene=phone]{--aL:10deg;--fL:-125deg;--aR:-28deg;--fR:174deg;--h:5deg;--c:#FFD5DC}
+.pal[data-scene=work]{--aL:22deg;--fL:-72deg;--aR:-22deg;--fR:72deg;--y:46px;--c:#BFE3FF}
+.pal[data-scene=edu]{--aL:36deg;--fL:-76deg;--aR:-136deg;--fR:-26deg;--c:#FFCB2E}
+.pal[data-scene=proud]{--aL:40deg;--fL:-82deg;--aR:-40deg;--fR:82deg;--h:-3deg;--c:#FFD5DC}
+.pal[data-scene=yoga]{--aL:34deg;--fL:-12deg;--aR:-34deg;--fR:12deg;--y:84px;--c:#BFE3FF}
+.pal[data-scene=hi]{--aL:38deg;--fL:-78deg;--aR:-128deg;--fR:-38deg;--h:3deg}
+.pal .disc{fill:var(--c);stroke:#fff;stroke-width:6;transition:fill .8s ease-in-out}
+.pal.still[data-scene=hero] .disc,.pal.still[data-scene=hi] .disc{opacity:0}
+.pal .p{opacity:0;transition:opacity .35s ease-in-out}.pal .p.on{opacity:1;transition:opacity .5s ease-in-out .16s}
+.pal .aL,.pal .aR,.pal .fL,.pal .fR,.pal .body{transition:transform .8s cubic-bezier(.45,.05,.25,1)}
+.pal .aL{transform:rotate(var(--aL))}.pal .fL{transform:rotate(var(--fL))}
+.pal .aR{transform:rotate(var(--aR))}.pal .fR{transform:rotate(var(--fR))}
+.pal .body{transform:translateY(var(--y))}
+.pal .lean{transform-origin:120px 340px}
+.pal .head{transform:rotate(var(--h));transform-origin:120px 112px;transition:transform .8s cubic-bezier(.45,.05,.25,1)}
+.pal .slv{stroke:#B79CE8;stroke-width:20;fill:none;transition:stroke .5s ease-in-out}
+.pal[data-scene=edu] .slv{stroke:#17203A}
+.pal .bob{transform-origin:120px 340px;animation:breathe 3.2s ease-in-out infinite}
+.pal[data-scene=game] .bob{animation:jump .9s ease-in-out infinite}
+.pal[data-scene=yoga] .bob{animation:hover 4s ease-in-out infinite}
+.pal[data-scene=hero] .wave,.pal[data-scene=hi] .wave{animation:wave 1.1s ease-in-out infinite}
+.pal[data-scene=work] .type{animation:type .36s ease-in-out infinite}
+.pal .pad{transform-origin:120px 180px;animation:tilt .9s ease-in-out infinite}
+.pal .blink{transform-origin:120px 84px;animation:blink 4.4s infinite}
+.pal .float{animation:hover 4s ease-in-out infinite}
+.pal .tw,.pal .pop{transform-box:fill-box;transform-origin:center}
+.pal .tw{animation:twinkle 1.8s ease-in-out infinite}.pal .pop{animation:pop 1.8s ease-out infinite}
+.pal.init *{transition:none!important}
+.pal .late{animation-delay:-.9s}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wave{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(16deg)}}
+@keyframes type{0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes twinkle{0%,100%{transform:scale(1)}50%{transform:scale(.55)}}
+@keyframes pop{0%{transform:translateY(10px) scale(.6);opacity:0}35%{opacity:1}100%{transform:translateY(-18px) scale(1);opacity:0}}
+
+.arena{background:var(--ink);color:#fff;border-radius:18px;margin-top:28px;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(24px,3.4vw,48px);align-items:center}
+img{display:block;width:100%;height:auto}
+.pic{background:#05080F;border:4px solid #4A567C;border-radius:30px;padding:10px}.pic img{border-radius:18px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}
+.arena .play{background:#FFCB2E;color:#17203A;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 20px}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;font-size:15px;font-weight:600;line-height:1.35}
+.shots img{border-radius:12px;margin-bottom:9px}
+.arena h3{font-size:30px}
+.arena small,.cards small{display:block;font-size:15px;font-weight:600;margin:3px 0 10px}
+.arena small{color:var(--sun)}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.path li{background:#2A3557;border-radius:8px;padding:5px 11px;font-size:15px;font-weight:600}
+.dec{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 24px;border-top:1px solid #4A567C;padding-top:24px;font-size:15px;line-height:1.45}
+.dec svg{width:44px;height:44px;margin-bottom:10px}
+.dec strong{display:block;font-size:16px;margin-bottom:3px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.cards li{border-radius:18px;overflow:hidden;background:#F3F4F8}
+.cards .art{height:210px;width:100%}
+.cards img.art{object-fit:contain;background:#FFCB2E}
+.cards li>div{padding:20px 24px 26px;font-size:16px}
+.cards small{color:var(--soft)}
+@media(min-width:901px){.cards .duo{grid-column:span 2}}
+.drawn{margin-top:8px;color:var(--soft)}
+.brands{background:var(--red);color:#fff;padding-block:clamp(32px,4vw,52px)}
+.brands ul{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.4vw,34px);margin-top:14px}
+.brands li{font:600 clamp(18px,2vw,26px)/1.45 Unbounded,sans-serif;letter-spacing:-.02em}
+.brands li:last-child{color:var(--sun)}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.job{border:1px solid var(--line);border-radius:18px;padding:22px 24px 24px;font-size:16px}
+.job time,.when{font-weight:700;color:var(--red)}
+.job h3{font-size:19px;margin-top:16px}
+.job b{display:block;font-weight:600;color:var(--soft);margin:2px 0 8px}
+.track{display:block;height:10px;border-radius:5px;background:#E6EAF3;margin-top:10px;position:relative}
+.track i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--red)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px}
+.list{border-top:3px solid var(--ink);margin-top:20px;font-size:16px}
+.list li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:4px 24px}
+.list .when{white-space:nowrap;flex:none}.list strong{display:block}
+.lang{display:grid;gap:14px;margin-top:30px}
+.lang div{display:grid;grid-template-columns:110px minmax(0,1fr) 60px;gap:14px;align-items:center;font-weight:600}
+.lang span{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.lang i{height:12px;border-radius:3px;background:#D5DAE6}.lang i.f{background:var(--red)}
+.skills{background:var(--ink);color:#fff}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:26px}
+.sk ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sk li{background:#2A3557;border-radius:8px;padding:6px 12px;font-size:16px}
+.hob{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:24px;font-size:16px}
+.hob svg{width:64px;height:64px;margin-bottom:10px}
+footer{background:var(--red);color:#fff}
+footer .two{align-items:end}
+footer h2{font-size:clamp(30px,4.2vw,54px)}
+footer ul a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding:13px 0;border-bottom:2px solid #fff;text-decoration:none;font-weight:600;font-size:18px;overflow-wrap:anywhere}
+footer ul a:hover{text-decoration:underline}
+footer .two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 250px}
+footer{padding-bottom:0!important}footer .two>:not(.slot){padding-bottom:clamp(36px,5vw,70px)}
+@media(min-width:1100px){main .in{padding-right:262px}}
+@media(max-width:1099px){.dec{grid-template-columns:repeat(3,minmax(0,1fr))}footer .two{grid-template-columns:repeat(2,minmax(0,1fr))}footer .slot{max-width:260px;grid-column:1/-1}}
+@media(max-width:900px){
+.hero .txt{padding-bottom:0}.hero .slot{max-width:400px}
+.hero .top,.two,footer .two,.arena{grid-template-columns:minmax(0,1fr)}
+.cards,.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dec,.hob{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sk{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+nav .in{display:block}nav b{display:block;padding-top:12px}nav li a{min-height:46px}nav ul{gap:18px}html{scroll-padding-top:90px}
+}
+@media(max-width:620px){
+.hero{min-height:calc(100svh - 88px)}.hero .txt{align-self:start;padding-bottom:0}.hero{padding-top:18px}.hero .top{gap:0}.hero .role{font-size:16.5px;margin-top:12px}.hero .sum{font-size:16px;line-height:1.5;margin:12px 0 18px}.hero .slot{max-width:330px;margin-top:-14px}footer .two>ul{padding-bottom:0!important}footer .two>div:first-child{padding-bottom:0!important}
+.cards,.jobs,.sk{grid-template-columns:minmax(0,1fr)}
+.dec,.hob,.shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pal *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="in"><b>Zeynep Tuğçe Kurt</b><ul>
+<li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+</ul></div></nav>
+
+<header class="hero">
+<svg class="hills" viewBox="0 0 1280 380" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210C170 90 320 110 480 190S800 40 960 100s220-50 320-30V380H0Z" fill="#B5182F"/><path d="M0 300C200 190 360 260 540 250S860 150 1020 190s180-30 260-40V380H0Z" fill="#8C1024"/></svg>
+<div class="in top">
+<div class="txt"><h1>Zeynep Tuğçe Kurt</h1><p class="role">Project Manager with a technical background</p>
+<p class="sum">I manage software projects, and I build software too. I have developed my own apps, a website and a game. My goal is to be a manager who is also strong technically, so I keep improving as a developer. I want to use both sides in project management, product and business analysis.</p>
+<div class="row"><a class="btn" href="#projects">See projects</a><a class="btn o" href="#contact">Contact me</a></div></div>
+<div class="slot"></div>
+</div>
+</header>
+<svg class="pal init" viewBox="-50 0 340 350" width="340" height="350" data-scene="hero" aria-hidden="true">
+<path class="disc" d="M-47 356V172A167 167 0 0 1 287 172V356Z"/>
+<g class="p" data-on="yoga"><rect x="-46" y="333" width="332" height="9" rx="4.500" fill="#D01F37"/>
+<g class="float"><g transform="translate(-14 0)"><path d="M0 250v-12" stroke="#17203A" stroke-width="3"/><circle cy="236" r="4.500" fill="#D01F37"/><path d="M-16 292Q-34 272-14 246M16 292Q34 272 14 246" fill="none" stroke="#2F7F8F" stroke-width="7" stroke-linecap="round"/><rect x="-21" y="250" width="42" height="30" rx="9" fill="#3C97A8"/><rect x="-15" y="256" width="30" height="18" rx="6" fill="#17203A"/><path d="M-10 264q3 4 6 0M4 264q3 4 6 0" fill="none" stroke="#FFCB2E" stroke-width="2.400" stroke-linecap="round"/><rect x="-17" y="283" width="34" height="32" rx="8" fill="#3C97A8"/><circle cy="298" r="5" fill="#FFCB2E"/><path d="M-24 326Q0 310 24 326" fill="none" stroke="#2F7F8F" stroke-width="11" stroke-linecap="round"/></g></g>
+<g class="float late"><g transform="translate(254 0)"><path d="M0 250v-12" stroke="#17203A" stroke-width="3"/><circle cy="236" r="4.500" fill="#FFCB2E"/><path d="M-16 292Q-34 272-14 246M16 292Q34 272 14 246" fill="none" stroke="#6A55A8" stroke-width="7" stroke-linecap="round"/><rect x="-21" y="250" width="42" height="30" rx="15" fill="#7C66BD"/><rect x="-15" y="256" width="30" height="18" rx="9" fill="#17203A"/><path d="M-10 264q3 4 6 0M4 264q3 4 6 0" fill="none" stroke="#BFE3FF" stroke-width="2.400" stroke-linecap="round"/><rect x="-17" y="283" width="34" height="32" rx="14" fill="#7C66BD"/><circle cy="298" r="5" fill="#BFE3FF"/><path d="M-24 326Q0 310 24 326" fill="none" stroke="#6A55A8" stroke-width="11" stroke-linecap="round"/></g></g></g>
+<g class="p" data-on="proud" fill="#D01F37"><path class="tw" d="M18 84l5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path class="tw late" d="M222 62l6 15 15 6-15 6-6 15-6-15-15-6 15-6Z"/><path class="tw late" d="M8 206l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#fff"/><path class="tw" d="M236 190l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#fff"/></g>
+<g class="lean"><g class="bob"><g class="body" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 34C88 34 76 58 77 92c1 20-2 38-7 54 16 8 84 8 100 0-5-16-8-34-7-54 1-34-11-58-43-58Z" fill="#1B1420"/>
+<g class="p" data-on="hero game phone edu proud hi"><path d="M93 208H147L148 322H124L120 250 116 322H92Z" fill="#4C7CC0"/><path d="M120 222V250M92 316h23M125 316h23" fill="none" stroke="#3862A0" stroke-width="2.600"/><path d="M116 340H88q-3-13 9-18h19ZM124 340h28q3-13-9-18h-19Z" fill="#fff"/><path d="M88 337h28M124 337h28" stroke="#AEB6C9" stroke-width="3.500"/></g>
+<g class="p" data-on="yoga"><path d="M120 208C90 208 46 222 40 238q-2 14 22 14H178q24 0 22-14C194 222 150 208 120 208Z" fill="#4C7CC0"/><path d="M78 250Q110 226 150 238M162 250Q140 232 120 234" fill="none" stroke="#3862A0" stroke-width="4"/><path d="M84 252q4-12 22-10l8 10ZM156 252q-4-12-22-10l-8 10Z" fill="#fff"/></g>
+<path d="M111 100h18v26q-9 10-18 0Z" fill="#E9B592"/>
+<path d="M100 121Q84 124 83 142L87 212Q88 222 98 222H142Q152 222 153 212L157 142Q156 124 140 121 131 133 120 133T100 121Z" fill="#A688DC"/><path d="M92 217H148" stroke="#8F70C8" stroke-width="5"/><path d="M101 213L105 196Q106 190 112 190H128Q134 190 135 196L139 213Z" fill="#9778D0"/><path d="M98 119Q96 138 120 143 144 138 142 119" fill="none" stroke="#C3ABEE" stroke-width="8"/><path d="M112 144V160M128 144V160" stroke="#fff" stroke-width="2.600"/>
+<g class="p" data-on="edu"><path d="M98 120Q79 124 75 146L58 300Q120 320 182 300L165 146Q161 124 142 120L120 148Z" fill="#17203A"/><path d="M120 148V311" stroke="#3A4770" stroke-width="3"/><path d="M98 119L120 150 142 119 152 124 127 168V238L120 246 113 238V168L88 124Z" fill="#D01F37"/><path d="M113 228h14M113 219h14" stroke="#FFCB2E" stroke-width="3"/></g>
+<g class="head">
+<path d="M90 76Q90 44 120 44T150 76V88Q148 116 120 117 92 116 90 88Z" fill="#F6CBAB"/>
+<circle cx="100" cy="97" r="6" fill="#F2A08C" opacity=".8"/><circle cx="140" cy="97" r="6" fill="#F2A08C" opacity=".8"/>
+<path d="M101 71q6-5 12-2M127 69q6-3 12 2" fill="none" stroke="#2A1D2A" stroke-width="2.500"/><path d="M120 88q3 4-1 5" fill="none" stroke="#DE9A72" stroke-width="2.400"/>
+<g class="p" data-on="hero game hi edu"><g class="blink"><ellipse cx="108" cy="85" rx="4.600" ry="6" fill="#1B1420"/><ellipse cx="132" cy="85" rx="4.600" ry="6" fill="#1B1420"/><circle cx="110" cy="82.500" r="1.900" fill="#fff"/><circle cx="134" cy="82.500" r="1.900" fill="#fff"/><path d="M104 81l-4-2M136 81l4-2" stroke="#1B1420" stroke-width="2"/></g></g>
+<g class="p" data-on="phone work"><path d="M103 83h10q0 8-5 8t-5-8ZM127 83h10q0 8-5 8t-5-8Z" fill="#1B1420"/><path d="M114 83q-6-3-12 0l-3-1M126 83q6-3 12 0l3-1" fill="none" stroke="#1B1420" stroke-width="2"/></g>
+<path class="p" data-on="proud" d="M102 87q6-8 12 0M126 87q6-8 12 0" fill="none" stroke="#1B1420" stroke-width="2.600"/>
+<path class="p" data-on="yoga" d="M102 84q6 6 12 0M126 84q6 6 12 0" fill="none" stroke="#1B1420" stroke-width="2.200"/>
+<path class="p" data-on="phone yoga proud edu" d="M112 101q8 7 16 0" fill="none" stroke="#B5485A" stroke-width="3"/>
+<path class="p" data-on="hero game hi" d="M111 100h18q-1 10-9 10t-9-10Z" fill="#B5485A"/><path class="p" data-on="hero game hi" d="M112.500 100.500h15l-1 2.500h-13Z" fill="#fff"/>
+<path class="p" data-on="work" d="M114 103q6 5 12 0" fill="none" stroke="#B5485A" stroke-width="3"/>
+<path d="M121 37C92 34 78 56 80 92c1 18-1 34-10 46-2 10 8 15 17 11 9 2 14-4 14-12 2-12 0-25-5-37-2-22 8-38 25-50Z" fill="#1B1420"/><path d="M119 37C148 34 162 56 160 92c-1 18 1 34 10 46 2 10-8 15-17 11-9 2-14-4-14-12-2-12 0-25 5-37 2-22-8-38-25-50Z" fill="#1B1420"/><path d="M84 98q1 22-5 36M156 98q-1 22 5 36" fill="none" stroke="#4A3B52" stroke-width="3"/><path d="M107 45Q94 52 89 69" fill="none" stroke="#4A3B52" stroke-width="3"/>
+<g class="p" data-on="edu"><path d="M88 36V56Q120 68 152 56V36Z" fill="#2A3557"/><path d="M120 8L184 30 120 52 56 30Z" fill="#17203A"/><path d="M120 30L172 37V62" fill="none" stroke="#FFCB2E" stroke-width="3.500"/><path d="M167 60h10l2 18h-14Z" fill="#FFCB2E"/></g>
+</g>
+<g class="p" data-on="hero"><g transform="rotate(-9 84 194)"><rect x="46" y="168" width="78" height="54" rx="6" fill="#DDE3EE"/><path d="M46 214h78v2q0 6-6 6H52q-6 0-6-6Z" fill="#AEB6C9"/><circle cx="85" cy="192" r="6" fill="#D01F37"/></g></g>
+<g transform="translate(91 140)"><g class="aL"><path class="slv" d="M0 0V42"/><g transform="translate(0 42)"><g class="fL"><g class="type"><path class="slv" d="M0 0V24"/><path class="p" data-on="edu" d="M-9 0H9L15 30H-15Z" fill="#17203A"/><path d="M0 28V32" stroke="#F6CBAB" stroke-width="12"/><circle cy="37" r="9" fill="#F6CBAB"/></g></g></g></g></g>
+<g transform="translate(149 140)"><g class="aR"><path class="slv" d="M0 0V42"/><g transform="translate(0 42)"><g class="fR"><g class="type wave"><path class="slv" d="M0 0V24"/><path class="p" data-on="edu" d="M-9 0H9L15 30H-15Z" fill="#17203A"/><path d="M0 28V32" stroke="#F6CBAB" stroke-width="12"/><g class="p" data-on="edu"><g transform="rotate(72 0 38)"><rect x="-30" y="31" width="60" height="15" rx="5" fill="#fff" stroke="#AEB6C9" stroke-width="2"/><rect x="-5" y="30" width="10" height="17" fill="#D01F37"/></g></g><g class="p" data-on="hero hi"><path d="M-5 42L-9 52M0 43V55M5 42L9 52M8 37L15 42" stroke="#F6CBAB" stroke-width="5.500"/></g><circle cy="37" r="9" fill="#F6CBAB"/></g></g></g></g></g>
+<g class="p" data-on="game"><g class="pad"><rect x="80" y="160" width="80" height="42" rx="20" fill="#17203A"/><path d="M98 173v16M90 181h16" stroke="#fff" stroke-width="5"/><circle cx="138" cy="186" r="5" fill="#FFCB2E"/><circle cx="148" cy="175" r="5" fill="#EF5A6C"/><circle cx="84" cy="188" r="8" fill="#F6CBAB"/><circle cx="156" cy="188" r="8" fill="#F6CBAB"/></g></g>
+<g class="p" data-on="phone"><g transform="rotate(8 146 144)"><rect x="131" y="116" width="31" height="56" rx="7" fill="#17203A"/><circle cx="139" cy="124" r="3" fill="#BFE3FF"/><path d="M161 138v16" stroke="#F6CBAB" stroke-width="7"/></g></g>
+</g></g></g>
+<g class="p" data-on="game" fill="#D01F37"><path class="pop" d="M36 92c-8-12-22 0-9 11l9 8 9-8c13-11-1-23-9-11Z"/><path class="pop late" d="M208 60l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1Z" fill="#fff"/></g>
+<g class="p" data-on="work"><rect x="34" y="246" width="172" height="94" fill="#4A567C"/><rect x="20" y="246" width="14" height="94" fill="#2A3557"/><rect x="206" y="246" width="14" height="94" fill="#2A3557"/><rect x="2" y="236" width="236" height="13" rx="5" fill="#17203A"/><path d="M70 182q0-8 8-8h84q8 0 8 8v56H70Z" fill="#DDE3EE"/><path d="M58 232H182v2q0 4-4 4H62q-4 0-4-4Z" fill="#AEB6C9"/><circle cx="120" cy="204" r="7" fill="#D01F37"/><path d="M194 212h22v18q0 6-6 6h-10q-6 0-6-6Z" fill="#fff"/><path d="M216 217q9 0 9 6t-9 6" fill="none" stroke="#fff" stroke-width="4"/><path class="pop" d="M201 204q-4-6 0-11M210 204q-4-6 0-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+</svg>
+
+<main>
+<section class="band" id="projects"><div class="in"><h2>Projects</h2>
+<p class="drawn">Arena screens are from its design board, MoneyFAI screens from the app. The rest are illustrations. “Arena” is a working title.</p>
+<article class="arena" id="arena">
+<div class="pic"><img src="img/arena-character.png" width="844" height="390" alt="Arena character selection: a player in blue waving, eight character slots, room code 3518 and an orange join button"></div>
+<div><h3>Arena</h3><small>Real-time multiplayer web game, prototype in development</small>
+<p>2 to 4 friends join one room from their own phones, with a 4-digit code or a link. It is a web app in plain JavaScript, with no framework. Firebase Realtime Database keeps all the phones in sync. I own the product, write the game rules, and code features and fixes with Claude Code. A teammate works with me on design, code and sound.</p>
+<ol class="path"><li>JavaScript</li><li>SVG</li><li>Firebase Realtime Database</li><li>Firebase Hosting</li><li>GitHub</li><li>Claude Code</li></ol>
+<p class="go"><a class="play" href="https://arena-prototip.web.app/">Play the prototype</a><a href="https://github.com/zeynepnazlli">See my GitHub</a></p></div>
+<ul class="shots"><li><img src="img/arena-kitchen.png" width="844" height="390" alt="Kitchen mini-game with shelves of glasses, mugs and plates">Kitchen: stack the dishes in order</li><li><img src="img/arena-dynamite.png" width="844" height="390" alt="Construction site mini-game where the dynamite goes off">Dynamite: kick, throw, and a map that shrinks</li><li><img src="img/arena-sack-race.png" width="844" height="390" alt="Sack race mini-game seen from above, with a crowd on both sides">Sack race: hop to the finish</li><li><img src="img/arena-podium.png" width="844" height="390" alt="Tournament podium with three players and confetti">Tournament: scores add up across games</li></ul>
+<ul class="dec"><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#BFE3FF"/><circle cx="22" cy="22" r="10.500" fill="none" stroke="#17203A" stroke-width="3.4"/><path d="M22 16v6l4 3" fill="none" stroke="#17203A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>One shared clock</strong>Each phone corrects its own clock with the Firebase server time, so a countdown ends at the same moment.</li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#FFD5DC"/><path d="M11 19a16 16 0 0 1 22 0M16 25a9 9 0 0 1 12 0" fill="none" stroke="#17203A" stroke-width="3.4" stroke-linecap="round"/><circle cx="22" cy="31" r="2.600" fill="#D01F37"/></svg><strong>Dropped connections</strong>Firebase marks a lost player as offline. If the host stops responding, another player’s phone moves the round on.</li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#FFCB2E"/><rect x="12" y="17" width="20" height="15" rx="4" fill="none" stroke="#17203A" stroke-width="3.4"/><path d="M22 17v-6" stroke="#17203A" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="24" r="2" fill="#17203A"/><circle cx="26" cy="24" r="2" fill="#17203A"/></svg><strong>Bots</strong>Bots fill empty seats. In Dynamite they kick the bombs and run from the closing edge.</li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#BFE3FF"/><path d="M17 14l-8 8 8 8M27 14l8 8-8 8" fill="none" stroke="#17203A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Design in code</strong>Characters, icons and scenes are SVG drawn by code. Colours and sizes come from one token file.</li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#FFD5DC"/><rect x="10" y="15" width="17" height="14" rx="3" fill="none" stroke="#17203A" stroke-width="3.200"/><path d="M31 19h3v15H17v-1" fill="none" stroke="#17203A" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Offline test rooms</strong>Without Firebase, two browser tabs share a room through localStorage and BroadcastChannel.</li></ul>
+</article>
+<ul class="cards">
+<li class="duo"><img class="art" src="img/moneyfai-screens.png" width="1200" height="700" alt="Three MoneyFAI app screens: the welcome screen with a polar bear in a suit, the home screen with weekly spending, and spending by category"><div><h3>MoneyFAI</h3><small>Graduation project, PM and developer, team of 4+</small><p>You set spending limits and savings goals, and an AI engine gives you suggestions. It first ran on GPT-4o, then on a rule-based engine we wrote ourselves. Built with Flutter and Firebase, with push notifications and CSV import and export.</p></div></li>
+<li data-art="journi"><div><h3>Journi</h3><small>Voice journaling app, at Mobven</small><p>A journal you keep by talking, built on speech analysis and AI. I coordinated the 15-person team from start to finish. Every sprint had its own test and validation steps, so we saw release risks early.</p></div></li>
+<li data-art="jaecoo"><div><h3>Jaecoo website</h3><small>Path</small><p>I ran this project from the first requirements meeting through to launch.</p></div></li>
+<li data-art="heat"><div><h3>Automotive websites</h3><small>BYD, Toyota, Lexus, Changan, Farizon, at Path</small><p>We delivered the Farizon sites together with Abdul Latif Jameel. On the automotive sites, Hotjar showed us how visitors actually behaved.</p></div></li>
+<li data-art="shop"><div><h3>E-commerce and Shopify</h3><small>Romania, UAE and UK, at Path</small><p>I tested the stores the way a shopper uses them, from product to cart to order. I checked the REST API integrations in Postman, and we set up event tracking in Google Analytics.</p></div></li>
+<li data-art="resq"><div><h3>ResQBase</h3><small>Emergency and disaster coordination</small><p>In a crisis, it matches people who need help with the right logistics resources.</p></div></li>
+<li data-art="games"><div><h3>Mobile game analysis</h3><small>My own initiative</small><p>I played four games from one studio and wrote up what works well, where a player gets confused and what I would test.</p></div></li>
+<li data-art="rc"><div><h3>Robotics and IoT</h3><small>Hobby projects</small><p>RC cars and smart systems, built around Arduino.</p></div></li>
+</ul></div></section>
+<section class="band brands"><div class="in"><h2>Brands I worked on at Path</h2>
+<ul><li>BYD</li><li>Toyota</li><li>Lexus</li><li>Changan</li><li>Jaecoo</li><li>Farizon</li><li>U.S. Polo Assn.</li><li>Civil</li><li>İpekyol</li><li>Kiko</li><li>Edenred</li><li>and 25+ projects</li></ul></div></section>
+<section class="band" id="experience"><div class="in"><h2>Experience</h2>
+<p class="drawn">The bars run from September 2023 to September 2025.</p>
+<div class="jobs">
+<article class="job"><time>Jul 2025 – Sep 2025</time><span class="track"><i style="left:88%;width:12%"></i></span><h3>PMO Intern</h3><b>Mobven</b><p>Sprint planning, prioritisation, resource allocation, risk analysis and process improvement for a 15-person team.</p></article>
+<article class="job"><time>Nov 2024 – Jul 2025</time><span class="track"><i style="left:56%;width:36%"></i></span><h3>Freelance Project Manager</h3><b>Path</b><p>Project workflows for 25+ brands. User stories, acceptance criteria and BRD/FRD, turned into test cases. Offered after an internship extended on performance.</p></article>
+<article class="job"><time>Mar 2024 – Nov 2024</time><span class="track"><i style="left:24%;width:36%"></i></span><h3>Project Manager Intern</h3><b>Path</b><p>Project manager, business analyst or test coordinator, depending on the project. Client needs turned into testable requirements.</p></article>
+<article class="job"><time>Sep 2023 – Jun 2024</time><span class="track"><i style="left:0%;width:40%"></i></span><h3>Teaching Assistant and Learning Advisor</h3><b>Ankara Yıldırım Beyazıt University</b><p>Helped turn a non-credit course into an official programme and ran its website and social media. Contributed to an education framework adopted by several international schools.</p></article>
+<article class="job"><time>Feb 2024 – Mar 2024</time><span class="track"><i style="left:20%;width:8%"></i></span><h3>Project Management Intern</h3><b>SCA Social</b><p>Training in project management, new media and marketing.</p></article>
+<article class="job"><time>Jun 2018 – Sep 2018</time><span class="track" style="visibility:hidden"><i style="left:0%;width:0%"></i></span><h3>IT Technician Intern</h3><b>Malatya Training and Research Hospital</b><p>Audited data systems to keep patient records accurate, and resolved technical issues.</p></article>
+</div></div></section>
+<section class="band" id="education" style="background:#F3F4F8"><div class="in two">
+<div><h2>Education</h2><ul class="list">
+<li><div><strong>Ankara Yıldırım Beyazıt University</strong>BSc Management Information Systems, taught 100% in English. GPA 3.30, graduated with honours.</div><span class="when">2022 – 2026</span></li>
+<li><div><strong>2. OSB Vocational and Technical Anatolian High School</strong>Electrical and Electronics Technician, 88.44/100.</div><span class="when">2015 – 2019</span></li></ul>
+<div class="lang"><div>Turkish<span aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>Native</div><div>English<span aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>C1</div><div>Japanese<span aria-hidden="true"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></span>A2</div></div></div>
+<div><h2>Certifications</h2><ul class="list">
+<li><div><strong>Certified ClickUp Expert User</strong>Path</div><span class="when">Jan 2025</span></li>
+<li><div><strong>Project Management</strong>SCA Social</div><span class="when">Mar 2024</span></li>
+<li><div><strong>New Media, Marketing, Management and Organisation</strong>SCA Social</div><span class="when">Mar 2024</span></li>
+<li><div><strong>Big Data and Digital Transformation</strong>YEA Academy</div><span class="when">Sep 2021</span></li>
+<li><div><strong>Sales, Marketing and Finance</strong>YEA Academy</div><span class="when">Sep 2021</span></li>
+<li><div><strong>Student Academic Advising</strong>Ankara Yıldırım Beyazıt University</div><span class="when">Mar 2021</span></li></ul></div>
+</div></section>
+<section class="band skills" id="skills"><div class="in"><h2>Skills</h2>
+<div class="sk">
+<div><h3>Product and project</h3><ul><li>Agile (Scrum, Kanban)</li><li>User stories and acceptance criteria</li><li>Sprint planning and backlog</li><li>Risk analysis</li><li>Business and systems analysis</li><li>BRD/FRD</li><li>Test case writing</li></ul></div>
+<div><h3>Tools</h3><ul><li>ClickUp (certified)</li><li>Jira</li><li>Claude Code</li><li>Postman</li><li>REST API</li><li>Git</li><li>Google Analytics</li><li>Hotjar</li><li>Figma</li><li>Firebase</li><li>Excel (including macros) and Office</li></ul></div>
+<div><h3>Technical</h3><ul><li>Flutter</li><li>Python</li><li>SQL</li><li>C</li><li>C++</li><li>Java</li><li>Linux</li><li>Hardware and IoT basics</li></ul></div>
+</div>
+</div></section>
+<section class="band" id="outside"><div class="in"><h2>Outside work</h2>
+<ul class="hob">
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#BFE3FF"/><path d="M12 38V28l10-4 6-8h12l6 10 6 3v9Z" fill="#17203A"/><circle cx="22" cy="42" r="8" fill="#D01F37" stroke="#17203A" stroke-width="3"/><circle cx="43" cy="42" r="8" fill="#D01F37" stroke="#17203A" stroke-width="3"/></svg><strong>Robotics and IoT</strong></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FFCB2E"/><rect x="8" y="20" width="48" height="26" rx="10" fill="#17203A"/><path d="M21 27v12M15 33h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="36" r="3.5" fill="#D01F37"/><circle cx="48" cy="30" r="3.5" fill="#BFE3FF"/></svg><strong>Mobile games</strong><br>Idle and strategy games, MLBB (Mythic rank), Wild Rift</li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FFD5DC"/><circle cx="32" cy="17" r="7" fill="#17203A"/><path d="M32 26c-6 0-8 5-8 12l-12 8c10 7 30 7 40 0l-12-8c0-7-2-12-8-12Z" fill="#D01F37"/></svg><strong>Yoga and mindfulness</strong></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#D8D0F0"/><rect x="11" y="28" width="42" height="24" rx="4" fill="#17203A"/><path d="M10 24l41-11 2 8-41 11Z" fill="#D01F37"/><path d="M27 34v12l11-6Z" fill="#fff"/></svg><strong>World cinema</strong></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#BFE3FF"/><path d="M25 45V17l22-5v28" fill="none" stroke="#17203A" stroke-width="5"/><circle cx="19" cy="45" r="7" fill="#D01F37"/><circle cx="41" cy="41" r="7" fill="#D01F37"/></svg><strong>Music</strong></li>
+</ul></div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in two">
+<div><h2>Get in touch</h2><p style="margin-top:18px;max-width:44ch;font-size:18px">Hiring for project management, product or business analysis? I am based in Ankara and would like to hear from you.</p></div>
+<ul><li><a href="mailto:zeynepkurt317@gmail.com"><span>Email</span><span>zeynepkurt317@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/zeynep-tugce-kurt/"><span>LinkedIn</span><span>in/zeynep-tugce-kurt</span></a></li><li><a href="https://github.com/zeynepnazlli"><span>GitHub</span><span>zeynepnazlli</span></a></li></ul>
+<div class="slot"></div>
+</div></footer>
+<script>
+{
+const I='#17203A',W='#fff',C=['#C84655','#3C97A8','#D19A2E','#7C66BD'];
+const r=(x,y,w,h,f,q=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${e}/>`;
+const c=(x,y,q,f,e='')=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${e}/>`;
+const p=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const l=(d,s,w,e='')=>p(d,'none',`stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}`);
+const g=(x,y,s,t)=>`<g transform="translate(${x} ${y}) scale(${s})">${t}</g>`;
+// project art, 480x280
+const bg=f=>p('M-600-200h1700v700H-600z',f);
+const br=(t,f=W)=>r(50,40,380,300,I,14)+r(56,66,368,280,f)+[0,1,2].map(i=>c(70+i*14,53,4,['#EF5A6C','#FFCB2E','#BFE3FF'][i])).join('')+r(124,47,180,12,'#3A4770',6)+t;
+const mob=(x,y,t,f=W)=>r(x,y,150,310,I,26)+r(x+8,y+8,134,294,f,19)+r(x+52,y+14,46,9,I,5)+t;
+const suv=(x,y,s,f)=>g(x,y,s,`<ellipse cx="120" cy="92" rx="126" ry="9" fill="#17203A" opacity=".25"/>`+p('M4 82V50Q6 42 20 40L52 36 74 8Q78 3 86 3H168Q178 3 184 11L202 36 226 42Q236 45 236 56V82Z',f)+p('M64 36L82 13H118V36ZM126 13H166Q171 13 174 18L187 36H126Z','#DDF0FF')+p('M4 66H236V82H4Z','#000','opacity=".2"')+r(222,50,14,9,'#FFCB2E',3)+[56,186].map(q=>c(q,82,20,I)+c(q,82,9,'#AEB6C9')).join(''));
+const A={
+jaecoo:bg('#FFD5DC')+br(p('M56 190L140 120 200 168 280 100 424 196V346H56Z','#8FC4EC')+r(56,206,368,140,'#4D566E')+l('M70 258H410',W,5,'stroke-dasharray="30 24"')+suv(112,134,1.08,'#D01F37')+r(72,80,54,10,I,5)+[0,1,2].map(i=>r(290+i*42,81,30,8,I,4)).join(''),'#E9F5FF'),
+heat:bg('#BFE3FF')+br(suv(90,102,.95,'#5C6784')+r(76,216,120,14,I,6)+r(76,240,190,9,'#AEB6C9',4)+r(300,212,96,36,'#D01F37',8)+[[348,230,46],[226,124,40],[122,224,32]].map(([x,y,q])=>c(x,y,q,'#FFCB2E','opacity=".45"')+c(x,y,q*.62,'#F4901E','opacity=".6"')+c(x,y,q*.3,'#D01F37','opacity=".8"')).join('')+p('M352 232l0 30 8-7 6 13 7-3-6-13 11-1Z',W,`stroke="${I}" stroke-width="3"`)),
+shop:bg('#FFCB2E')+br([0,1,2].map(i=>r(70+i*76,82,66,84,['#FFD5DC','#BFE3FF','#FFE79A'][i],8)+r(70+i*76,174,44,8,'#AEB6C9',4)).join('')+p('M88 108l10-8h10l10 8 6 10-8 5-3-4v28H93v-28l-3 4-8-5Z',C[0])+p('M166 144l6-44h16l6 44h-10l-4-28-4 28Z',C[1])+p('M240 132q16 2 22-16l12 2 4 18q0 10-8 10h-24q-8 0-6-14Z',C[2])+r(306,76,118,270,'#F3F4F8')+l('M320 96h9l7 28h30l7-20h-40',I,5)+c(341,136,5,I)+c(363,136,5,I)+r(320,158,88,10,'#AEB6C9',5)+r(320,178,66,10,'#AEB6C9',5)+r(320,204,88,30,'#D01F37',7)+`<g font-family="Onest,sans-serif" font-size="14" font-weight="600" fill="#fff">`+l('M110 228H296',I,4)+['view_item','add_to_cart','purchase'].map((t,i)=>r([62,146,246][i]-2,[212,212,212][i],[76,92,74][i],32,I,16)+`<text x="${[98,190,281][i]}" y="233" text-anchor="middle">${t}</text>`).join('')+'</g>'),
+journi:bg('#FFD5DC')+[0,1,2,3].map(i=>c(240,150,120+i*62,'none','stroke="#fff" stroke-width="4" opacity=".7"')).join('')+mob(165,26,r(185,62,70,10,I,5)+r(185,80,110,8,'#CFC6EA',4)+[14,30,52,38,70,46,84,58,34,62,26,16].map((h,i)=>r(184+i*9.6,148-h/2,6,h,i<7?'#D01F37':'#CFC6EA',3)).join('')+c(240,232,30,'#D01F37')+r(233,214,14,24,W,7)+l('M226 232a14 14 0 0 0 28 0M240 246v7',W,3.5),'#F6F3FF'),
+resq:bg('#BFE3FF')+br(p('M56 66h368v280H56Z','#E8EEE9')+l('M56 150Q160 120 210 190T424 200M180 66Q200 160 150 346M320 66Q300 200 350 346',W,11)+[[108,118,352,104],[132,232,276,168],[236,108,380,226]].map(([a,b,x,y])=>l(`M${a} ${b}L${x} ${y}`,I,4,'stroke-dasharray="3 10"')+c(a,b,17,'#D01F37')+c(a,b-4,5,W)+p(`M${a-8} ${b+9}a8 8 0 0 1 16 0Z`,W)+r(x-19,y-15,38,30,I,7)+p(`M${x-12} ${y-6}h14v12h-14ZM${x+4} ${y-2}h6l3 4v4h-9Z`,W)).join('')),
+games:bg('#FFCB2E')+[0,1,2,3].map(i=>g(46+i*100,52+(i%2)*24,1,r(0,0,86,176,I,16)+r(5,5,76,166,C[i],12)+[p('M22 104V70h14v12h14V70h14v34Z',W),c(43,86,20,W)+c(43,86,9,C[1]),p('M43 58l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3Z',W),[0,1,2,3].map(k=>r(20+(k%2)*25,64+(k>>1)*25,21,21,W,5)).join('')][i])).join('')+c(120,66,17,W)+l('M113 66l5 6 9-11','#2F7F8F',5)+c(320,66,17,'#FFCB2E')+`<text x="320" y="74" text-anchor="middle" font-family="Onest,sans-serif" font-weight="700" font-size="22" fill="${I}">?</text>`+c(420,90,17,W)+l('M414 82h12M417 82v8l-5 9h16l-5-9v-8','#D01F37',3),
+rc:bg('#FFD5DC')+g(232,78,1,r(26,44,150,66,'#D01F37',12)+r(60,22,84,54,'#2F7F8F',5)+r(68,32,20,20,I,3)+r(112,30,24,8,'#FFCB2E',2)+[0,1,2,3,4,5].map(i=>r(66+i*12,64,6,6,I)).join('')+l('M150 44V4',I,4)+c(150,4,6,I)+l('M100 22q-6-26 22-22','#D01F37',4)+[40,162].map(x=>c(x,114,27,I)+c(x,114,11,'#AEB6C9')).join(''))+g(40,116,1,r(0,0,180,96,I,18)+r(8,8,164,80,W,12)+c(50,48,25,'#E6EAF3')+c(55,43,12,'#D01F37')+l('M112 48h38M131 29v38',I,8))+[18,32].map(q=>l(`M${232-q*.4} ${112-q}q${q*.8} ${q*.5} ${q*.6} ${q*1.5}`,I,4)).join('')
+};
+document.querySelectorAll('[data-art]').forEach(e=>e.insertAdjacentHTML('afterbegin',`<svg class="art" viewBox="0 0 480 280" aria-hidden="true">${A[e.dataset.art]}</svg>`));
+}
+// the companion: waves in the hero, then follows the reader and changes with each section
+{
+const $=s=>document.querySelector(s),pal=$('.pal'),disc=$('.pal .disc'),A=$('.hero .slot'),Z=$('footer .slot'),nav=$('nav'),foot=$('#contact'),hero=$('.hero'),rail=$('#projects .in');
+const mix=(a,b,u)=>a+(b-a)*u,clamp=v=>Math.min(1,Math.max(0,v)),ease=u=>u*u*(3-2*u);
+const scenes=[['#projects','game'],['.cards','phone'],['#experience','work'],['#education','edu'],['#skills','proud'],['#outside','yoga'],['#contact','hi']].map(([q,n])=>[$(q),n]);
+const dress=(el,n)=>{el.dataset.scene=n;el.querySelectorAll('.p').forEach(e=>e.classList.toggle('on',e.dataset.on.split(' ').includes(n)))};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// the brands strip is Path work, so she sits down at the desk there
+const spots=scenes.filter(([,k])=>k!=='hi').flatMap(x=>x[1]==='work'?[[$('.brands'),'work']]:[x]);
+let now='',at=null;
+function place(dt=0){
+ const vw=document.documentElement.clientWidth,vh=innerHeight,wide=matchMedia('(min-width:1100px)').matches;
+ // her feet stay on the bottom edge; only her size and column change, so the page can scroll without shaking her
+ const a=A.getBoundingClientRect(),z0=Z.getBoundingClientRect(),two=matchMedia('(min-width:901px)').matches,hb=hero.getBoundingClientRect().bottom;
+ const w=wide?224:vw<620?88:124,big=two?Math.min(a.width*1.22,hero.offsetHeight*.98,680):a.height*34/35;
+ const dock=[wide?rail.getBoundingClientRect().right-w:vw-w-10,w];
+ const from=[a.left+(a.width-big)/2,big],to=[z0.left,z0.width];
+ const t=ease(clamp((scrollY-Math.max(0,hb+scrollY-vh))/(hero.offsetHeight*(two?.28:.17)))),sink=Math.max(0,hb-vh),z=ease(clamp((vh-z0.top)/z0.height));
+ const p=from.map((v,i)=>mix(mix(v,dock[i],t),to[i],z));
+ // size, column and arch glide after the scroll instead of jumping with every wheel step
+ const goal=[p[0],p[1],370*(1-clamp(t*2.2)*(1-clamp(z*1.6)))];
+ const k=!at||calm||!dt?1:1-Math.exp(-dt/170);
+ at=goal.map((g,i)=>at?mix(at[i],g,k):g);
+ const moving=goal.some((g,i)=>Math.abs(g-at[i])>.3);if(!moving)at=goal;
+ pal.style.transform=`translate(${at[0].toFixed(2)}px,${sink.toFixed(1)}px) scale(${(at[1]/340).toFixed(4)})`;
+ disc.style.transform=`translateY(${at[2].toFixed(1)}px)`;
+ // change as soon as a section rises to her, but not while the previous heading is still at the top of the screen
+ let s='hero',prev=hero.getBoundingClientRect().top-1;
+ for(const[e,k]of spots){const y=e.getBoundingClientRect().top;if(y<vh*(prev<nav.offsetHeight?.78:.5))s=k;prev=y}
+ // side by side, the footer is short: wait until she is halfway to her place; stacked, treat it like any section
+ if(z>.5||(!two&&foot.getBoundingClientRect().top<vh*.72))s='hi';
+ if(s!==now)dress(pal,now=s);
+ return moving;
+}
+// she leans a little with the scroll and settles softly
+let due=0,last=scrollY,tilt=0,speed=0,was=0;
+const lean=pal.querySelector('.lean');
+const step=ts=>{
+ const dt=was?Math.min(50,ts-was):16;was=ts;
+ const moving=place(dt),d=scrollY-last;last=scrollY;
+ speed=mix(speed,d/dt*16,1-Math.exp(-dt/120));
+ const goal=calm?0:Math.max(-3.5,Math.min(3.5,speed*.1));tilt=mix(tilt,goal,1-Math.exp(-dt/220));
+ lean.style.transform=`rotate(${tilt.toFixed(2)}deg)`;
+ if(moving||d||Math.abs(tilt)>.03||Math.abs(speed)>.3)due=requestAnimationFrame(step);else due=was=0;
+};
+const move=()=>{if(!due)due=requestAnimationFrame(step)};
+if(window.NOPIN)document.fonts.ready.then(()=>{
+ hero.style.minHeight='0';
+ // the design board does not scroll: one still figure per section
+ const copy=(box,n,w,css)=>{const c=pal.cloneNode(true);dress(c,n);c.classList.add('still');c.classList.remove('init');c.querySelectorAll('.p:not(.on)').forEach(e=>e.remove());c.querySelectorAll('[data-on]').forEach(e=>e.removeAttribute('data-on'));c.setAttribute('width',w);c.setAttribute('height',w*350/340);c.style.cssText=css;box.append(c)};
+ copy(A,'hero',A.offsetWidth,'left:0;top:0');
+ for(const[e,n]of scenes)if(n!=='hi'){const sec=e.closest('section'),box=sec.querySelector('.in'),ar=$('#arena');copy(box,n,224,'left:auto;right:0;'+(n==='game'?`top:${ar.offsetTop+ar.offsetHeight-231}px`:`top:auto;bottom:-${getComputedStyle(sec).paddingBottom}`))}
+ copy(Z,'hi',Z.offsetWidth,'left:0;top:0');pal.remove();
+});else{
+ const go=()=>{place();pal.style.visibility='visible'};go();setTimeout(()=>pal.classList.remove('init'),300);document.fonts.ready.then(go);addEventListener('load',go);
+ addEventListener('scroll',move,{passive:true});
+ addEventListener('resize',move);new ResizeObserver(move).observe(document.body);
+}
+}
+</script>
+</body>
+</html>
